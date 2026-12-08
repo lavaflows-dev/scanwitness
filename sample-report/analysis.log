@@ -1,0 +1,16 @@
+2026-07-30 13:28:20,994 INFO Starting ScanWitness comparison
+2026-07-30 13:28:20,996 INFO Loaded 6150 reference points and 6150 test points
+2026-07-30 13:28:21,044 INFO ICP completed after 5 iterations; fitness=1.000000, RMSE=0.012948
+2026-07-30 13:28:21,091 INFO Completed with status PASS
+2026-07-30 13:42:37,698 INFO Starting ScanWitness comparison
+2026-07-30 13:42:37,701 INFO Loaded 6150 reference points and 6150 test points
+2026-07-30 13:42:37,752 INFO ICP completed after 5 iterations; fitness=1.000000, RMSE=0.012948
+2026-07-30 13:42:37,799 INFO Completed with status PASS
+2026-07-30 13:45:29,326 INFO Starting ScanWitness comparison
+2026-07-30 13:45:29,328 INFO Loaded 6150 reference points and 6150 test points
+2026-07-30 13:45:29,381 INFO ICP completed after 5 iterations; fitness=1.000000, RMSE=0.012948
+2026-07-30 13:45:29,424 INFO Completed with status PASS
+2026-07-30 13:46:38,290 INFO Starting ScanWitness comparison
+2026-07-30 13:46:38,292 INFO Loaded 6150 reference points and 6150 test points
+2026-07-30 13:46:38,338 INFO ICP completed after 5 iterations; fitness=1.000000, RMSE=0.012948
+2026-07-30 13:46:38,379 INFO Completed with status PASS

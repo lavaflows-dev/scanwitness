@@ -1,0 +1,8 @@
+include LICENSE NOTICE README.md CHANGELOG.md
+include CODE_OF_CONDUCT.md CONTRIBUTING.md OPEN_SOURCE_REVIEW.md
+include RELEASE_CHECKLIST.md SECURITY.md SUPPORT.md ARCHITECTURE.md
+recursive-include src/scanwitness/reporting/templates *.html
+recursive-include docs *
+recursive-include examples *
+recursive-include sample-report *
+global-exclude __pycache__ *.py[cod]

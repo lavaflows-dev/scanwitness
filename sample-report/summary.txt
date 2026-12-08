@@ -1,0 +1,23 @@
+ScanWitness point-cloud comparison
+Status: PASS
+Reference: examples/data/reference.xyz
+Test: examples/data/test.xyz
+
+KPI checks:
+- PASS Registration fitness: 1 ratio >= 0.85 ratio [advisory]
+- PASS Inlier RMSE: 0.0129482 m <= 0.05 m [critical]
+- PASS Mean symmetric distance: 0.00798672 m <= 0.04 m [advisory]
+- PASS P95 symmetric distance: 0.0132489 m <= 0.12 m [advisory]
+- PASS Hausdorff distance: 0.147129 m <= 0.3 m [critical]
+- PASS Outlier share: 0.00536585 ratio <= 0.03 ratio [critical]
+
+Computed metrics:
+- fitness: 1
+- inlier_rmse: 0.0129482422
+- mean_symmetric: 0.00798672102
+- median_symmetric: 0.00695615459
+- p95_symmetric: 0.0132488693
+- hausdorff: 0.147129385
+- icp_iterations: 5
+- reference_points: 6150
+- test_points: 6150

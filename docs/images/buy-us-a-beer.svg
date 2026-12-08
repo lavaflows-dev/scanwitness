@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="42" role="img" aria-label="Help us out — buy us a beer">
+  <rect width="180" height="42" rx="10" fill="#ff4e1f"/>
+  <path d="M19 11h14l-1.4 21H20.4L19 11Zm14.2 4h3.3a4 4 0 0 1 0 8h-4" fill="none" stroke="#0d0a09" stroke-width="2"/>
+  <path d="M21 14h10" stroke="#fff" stroke-width="4"/>
+  <text x="47" y="18" fill="#fff" font-family="Arial,sans-serif" font-size="11" font-weight="700">HELP US OUT</text>
+  <text x="47" y="32" fill="#fff" font-family="Arial,sans-serif" font-size="12">buy us a beer</text>
+</svg>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>$title</title>
+  <style>
+    :root{--ink:#f8fafc;--muted:#94a3b8;--panel:#111821;--line:#273345;--bg:#080b10;--lava:#ff4e1f;--pink:#ff2f6d;--good:#4ade80;--warn:#facc15;--bad:#fb7185}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 85% -10%,#3b1721 0,transparent 32rem),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit}
+    .shell{width:min(1180px,calc(100% - 32px));margin:auto}
+    header{padding:28px 0 18px;border-bottom:1px solid var(--line)}
+    .topbar,.brand,.run-meta,.status-line,.section-head,.legend{display:flex;align-items:center}
+    .topbar{justify-content:space-between;gap:20px}
+    .brand{gap:13px;text-decoration:none}
+    .lava-mark{width:34px;height:34px;display:inline-block;position:relative;border-radius:41.8417% 58.1583% 53.9871% 46.0129%;background:radial-gradient(circle at 30% 30%,#ffa53e,#ff4e1f 54%,#ff2f6d);box-shadow:rgba(255,78,31,.68) 0 0 19px}
+    .lava-mark:after{content:"";position:absolute;inset:8px 5px;border:1px solid rgba(13,10,9,.58);border-radius:50%;transform:rotate(-18deg)}
+    .brand-copy{display:grid;line-height:1.08}
+    .brand-copy strong{font-size:18px;letter-spacing:-.02em}
+    .brand-copy small{color:var(--muted);font-size:12px;margin-top:4px}
+    .lavaflows{font-weight:750;text-decoration:none;letter-spacing:-.02em}
+    .alpha{padding:5px 9px;border:1px solid #5b3540;border-radius:999px;color:#fecdd3;background:#2a1118;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    main{padding:52px 0 72px}
+    .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;margin-bottom:24px}
+    .hero-copy,.verdict,.panel{border:1px solid var(--line);background:linear-gradient(145deg,rgba(21,29,39,.94),rgba(12,17,24,.94));border-radius:22px}
+    .hero-copy{padding:36px}
+    .eyebrow{color:#fda4af;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800}
+    h1{margin:12px 0 10px;font-size:clamp(34px,6vw,66px);line-height:.96;letter-spacing:-.055em}
+    .hero-copy p{margin:0;color:var(--muted);max-width:62ch}
+    .run-meta{gap:9px;flex-wrap:wrap;margin-top:24px;color:#cbd5e1}
+    .run-meta span{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#0a0f15;font-size:12px}
+    .verdict{padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+    .verdict-label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}
+    .verdict strong{font-size:54px;line-height:1;margin:16px 0 12px}
+    .verdict.pass strong{color:var(--good)}.verdict.warn strong{color:var(--warn)}.verdict.fail strong{color:var(--bad)}
+    .verdict p{margin:0;color:#cbd5e1}
+    .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:24px 0}
+    .metric-card{padding:18px;border-radius:16px;border:1px solid var(--line);background:#0d131b}
+    .metric-label{display:block;color:var(--muted);font-size:12px;margin-bottom:10px}
+    .metric-card strong{font-size:24px;letter-spacing:-.035em}.metric-card small{font-size:12px;color:var(--muted);margin-left:3px}
+    .panel{padding:26px;margin-top:24px}
+    .section-head{justify-content:space-between;gap:20px;margin-bottom:20px}
+    h2{font-size:20px;letter-spacing:-.025em;margin:0}
+    .section-head p{margin:0;color:var(--muted);font-size:13px}
+    .views{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    figure{margin:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0d1117}
+    figcaption{padding:13px 16px;border-top:1px solid var(--line);color:#cbd5e1;font-size:13px}
+    .cloud-view{display:block;width:100%;height:auto}
+    .legend{gap:14px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+    table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+    td small{display:block;color:var(--muted);max-width:55ch;margin-top:3px}
+    .check{display:inline-block;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:800;text-transform:uppercase}
+    .check.true{background:#12301f;color:#86efac}.check.false{background:#3b1721;color:#fda4af}
+    .matrix{width:auto;font:12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}
+    .matrix td{padding:8px 12px;color:#cbd5e1}
+    .artifacts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .artifact{padding:14px 16px;border:1px solid var(--line);border-radius:13px;text-decoration:none;background:#0b1118}
+    .artifact:hover{border-color:#ff6840}.artifact span,.artifact small{display:block}.artifact span{font-weight:750}.artifact small{color:var(--muted);margin-top:3px}
+    .warnings{padding:18px;margin-top:24px;border:1px solid #624d1c;background:#251d08;border-radius:14px;color:#fde68a}.warnings ul{margin:7px 0 0;padding-left:20px}
+    footer{padding:28px 0 48px;color:var(--muted);border-top:1px solid var(--line)}footer a{color:#f8fafc;text-decoration:none}
+    @media(max-width:850px){.hero,.views{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.table-wrap{overflow-x:auto}}
+    @media(max-width:520px){.shell{width:min(100% - 20px,1180px)}.topbar{align-items:flex-start}.hero-copy,.verdict,.panel{padding:20px}.metrics,.artifacts{grid-template-columns:1fr}.brand-copy small{display:none}}
+    @media print{body{background:#fff;color:#111}.hero-copy,.verdict,.panel,.metric-card,figure,.artifact{background:#fff;border-color:#d1d5db}.hero-copy p,.section-head p,.metric-label,td small,.artifact small,footer{color:#475569}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="shell topbar">
+      <a class="brand" href="https://www.lavaflows.dev">
+        <span class="lava-mark" aria-hidden="true"></span>
+        <span class="brand-copy"><strong>ScanWitness</strong><small>an open-source project by <span class="lavaflows">lavaflows.dev</span></small></span>
+      </a>
+      <span class="alpha">Alpha · 0.1</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <article class="hero-copy">
+        <span class="eyebrow">Point-cloud comparison evidence</span>
+        <h1>See what changed.</h1>
+        <p>Rigid registration, bidirectional distance analysis, and auditable KPI decisions in one portable report.</p>
+        <div class="run-meta"><span>$reference_name</span><span>vs</span><span>$test_name</span><span>$point_counts</span><span>$generated</span></div>
+      </article>
+      <article class="verdict $status_class">
+        <span class="verdict-label">Overall verdict</span>
+        <strong>$status</strong>
+        <p>$status_note</p>
+      </article>
+    </section>
+    <section class="metrics">$metric_cards</section>
+    $warning_block
+    <section class="panel">
+      <div class="section-head"><div><h2>Spatial evidence</h2><p>Rendered as accessible inline SVG—no canvas or external service.</p></div><div class="legend"><span><i class="dot" style="background:#94a3b8"></i>Reference</span><span><i class="dot" style="background:#ff5a2b"></i>Aligned test</span></div></div>
+      <div class="views">
+        <figure>$overlay_svg<figcaption>XY registration overlay</figcaption></figure>
+        <figure>$deviation_svg<figcaption>Test-to-reference deviation heatmap</figcaption></figure>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><h2>KPI decisions</h2><p>Built-in and third-party plugins are reported through one contract.</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Result</th><th>Check</th><th>Observed</th><th>Rule</th><th>Impact</th></tr></thead><tbody>$kpi_rows</tbody></table></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><h2>Transformation</h2><p>Rigid 4×4 matrix applied to the test cloud.</p></div></div>
+      <div class="table-wrap"><table class="matrix"><tbody>$transformation_rows</tbody></table></div>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><h2>Evidence package</h2><p>Download artifacts for independent review and downstream automation.</p></div></div>
+      <div class="artifacts">$artifact_links</div>
+    </section>
+  </main>
+  <footer><div class="shell">Generated by <strong>ScanWitness Alpha</strong>, released open source by <a href="https://www.lavaflows.dev">Lavaflows · lavaflows.dev</a>. Review thresholds and visual evidence before relying on the verdict.</div></footer>
+</body>
+</html>

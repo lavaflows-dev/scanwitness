@@ -1,0 +1,29 @@
+{
+  "voxel_size": 0.05,
+  "max_correspondence_distance": 0.2,
+  "difference_threshold": 0.08,
+  "max_icp_iterations": 60,
+  "icp_tolerance": 1e-07,
+  "max_input_points": 150000,
+  "report_max_points_per_cloud": 2500,
+  "map_header_size_bytes": 24,
+  "embed_artifacts": true,
+  "load_entry_point_plugins": false,
+  "disabled_builtin_kpis": [],
+  "thresholds": {
+    "min_fitness": 0.85,
+    "max_inlier_rmse": 0.05,
+    "max_mean_symmetric": 0.04,
+    "max_p95_symmetric": 0.12,
+    "max_hausdorff": 0.3
+  },
+  "plugins": [
+    {
+      "target": "./examples/kpis/outlier_share.py:OutlierShareKpi",
+      "options": {
+        "maximum": 0.03,
+        "distance": 0.08
+      }
+    }
+  ]
+}

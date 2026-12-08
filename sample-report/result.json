@@ -1,0 +1,141 @@
+{
+  "artifacts": {
+    "aligned_test": "sample-report/aligned_test.ply",
+    "analysis_log": "sample-report/analysis.log",
+    "differences_only": "sample-report/differences_only.ply",
+    "error_heatmap": "sample-report/error_heatmap.ply",
+    "html_report": "sample-report/scanwitness_report.html",
+    "result_json": "sample-report/result.json",
+    "summary": "sample-report/summary.txt"
+  },
+  "kpis": {
+    "fitness": {
+      "description": "Share of aligned test points with a reference correspondence inside the configured ICP distance.",
+      "display_name": "Registration fitness",
+      "kpi_id": "fitness",
+      "metadata": {
+        "metric_name": "fitness"
+      },
+      "operator": ">=",
+      "passed": true,
+      "severity": "advisory",
+      "threshold": 0.85,
+      "unit": "ratio",
+      "value": 1.0
+    },
+    "hausdorff": {
+      "description": "Worst nearest-neighbor deviation across both cloud directions.",
+      "display_name": "Hausdorff distance",
+      "kpi_id": "hausdorff",
+      "metadata": {
+        "metric_name": "hausdorff"
+      },
+      "operator": "<=",
+      "passed": true,
+      "severity": "critical",
+      "threshold": 0.3,
+      "unit": "m",
+      "value": 0.14712938544915397
+    },
+    "inlier_rmse": {
+      "description": "Root-mean-square alignment error for accepted correspondences.",
+      "display_name": "Inlier RMSE",
+      "kpi_id": "inlier_rmse",
+      "metadata": {
+        "metric_name": "inlier_rmse"
+      },
+      "operator": "<=",
+      "passed": true,
+      "severity": "critical",
+      "threshold": 0.05,
+      "unit": "m",
+      "value": 0.012948242188456027
+    },
+    "mean_symmetric": {
+      "description": "Mean nearest-neighbor distance across both comparison directions.",
+      "display_name": "Mean symmetric distance",
+      "kpi_id": "mean_symmetric",
+      "metadata": {
+        "metric_name": "mean_symmetric"
+      },
+      "operator": "<=",
+      "passed": true,
+      "severity": "advisory",
+      "threshold": 0.04,
+      "unit": "m",
+      "value": 0.007986721024118395
+    },
+    "outlier_share": {
+      "description": "Share of aligned test points beyond the configured distance.",
+      "display_name": "Outlier share",
+      "kpi_id": "outlier_share",
+      "metadata": {
+        "distance": 0.08
+      },
+      "operator": "<=",
+      "passed": true,
+      "severity": "critical",
+      "threshold": 0.03,
+      "unit": "ratio",
+      "value": 0.005365853658536586
+    },
+    "p95_symmetric": {
+      "description": "95th percentile of nearest-neighbor error in both directions.",
+      "display_name": "P95 symmetric distance",
+      "kpi_id": "p95_symmetric",
+      "metadata": {
+        "metric_name": "p95_symmetric"
+      },
+      "operator": "<=",
+      "passed": true,
+      "severity": "advisory",
+      "threshold": 0.12,
+      "unit": "m",
+      "value": 0.013248869349896471
+    }
+  },
+  "metrics": {
+    "fitness": 1.0,
+    "hausdorff": 0.14712938544915397,
+    "icp_iterations": 5.0,
+    "inlier_rmse": 0.012948242188456027,
+    "mean_symmetric": 0.007986721024118395,
+    "median_symmetric": 0.006956154591111184,
+    "p95_symmetric": 0.013248869349896471,
+    "reference_points": 6150.0,
+    "test_points": 6150.0
+  },
+  "output_dir": "sample-report",
+  "overall_pass": true,
+  "overall_status": "PASS",
+  "reference_path": "examples/data/reference.xyz",
+  "report_path": "sample-report/scanwitness_report.html",
+  "test_path": "examples/data/test.xyz",
+  "transformation": [
+    [
+      0.9998478559004403,
+      0.01744137380848113,
+      0.000252053492045368,
+      -0.04451119696658998
+    ],
+    [
+      -0.017441430746698062,
+      0.9998478612501522,
+      0.00022549280050531022,
+      0.03279565440780075
+    ],
+    [
+      -0.00024808224071752485,
+      -0.0002298546666316487,
+      0.9999999428110157,
+      -0.014395218886121925
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "warnings": []
+}
